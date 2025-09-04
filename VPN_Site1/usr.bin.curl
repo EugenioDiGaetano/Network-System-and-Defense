@@ -1,0 +1,22 @@
+# Last Modified: Thu Jun 26 13:04:45 2025
+#include <tunables/global>
+
+/usr/bin/curl {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/openssl>
+
+  /usr/bin/curl mr,
+  owner /home/** rw,
+
+  deny /etc/passwd r,
+  deny /etc/shadow r,
+  deny /etc/group r,
+  deny /etc/gshadow r,
+  deny /etc/sudoers r,
+  deny /etc/sudoers.d/** r,
+  deny /etc/apparmor.d/** r,
+  deny /var/log/syslog r,
+  deny /var/log/auth.log r,
+  deny /root/** rwk,
+}

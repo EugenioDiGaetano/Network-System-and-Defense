@@ -1,0 +1,28 @@
+#include <tunables/global>
+
+profile app_sensibile /opt/app-sensibile/start.sh {
+
+  # Permessi di base
+  #include <abstractions/base>
+  network inet stream,
+  network inet dgram,
+  /dev/tty rw,
+
+  # Permetti l'esecuzione
+  /opt/app_sensibile/start.sh mr,
+
+  /bin/bash rix,
+  /bin/** rix,
+  /usr/bin/** rix,
+  
+  # Permessi di lettura per le librerie di sistema
+  /lib/** r,
+  /usr/lib/** r,
+
+  # Nega la possibilità di mappare i file come esegiubili
+  deny /home/app_sensibile/** mx,
+
+  # Permessi per l'applicazione stessa (lettura ed esecuzione)
+  owner /home/app_sensibile/** rwk,
+  
+}
